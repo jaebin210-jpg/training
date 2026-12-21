@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영수증 </title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<table>
+    <caption>영수증</caption>
+        <colgroup>
+            <col>
+            <col span="3"style="width 1500px" background-color:#red>
+                       
+        </colgroup>
+    <thead>
+    <tr>
+        <th>번호</th>
+        <th>상품명</th>
+        <th>수량</th>
+        <th>가격</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>1</td>
+        <td>콜라</td>
+        <td rowspan="3">1개</td>
+        <td rowspan="2">1,500원</td>
+     </tr>
+     <tr>
+        <td>2</td>
+        <td>사이다</td>
+     </tr>
+     <tr>
+        <td>3</td>
+        <td>탄산수</td>
+        <td>1,000원</td>
+     </tr>
+     </tbody>
+     <tfoot>
+        <tr>
+            <td>합계</td>
+            <td colspan="3">4,500원</td>
+        </tr>
+     </tfoot>
+
+
+
+
+    </table>
+    
+</body>
+</html>
