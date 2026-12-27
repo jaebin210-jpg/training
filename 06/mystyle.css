@@ -1,0 +1,15 @@
+h1 {                             /* h1에 대한 설정값*/
+  display: inline-block; 
+  font-size : 1.4em;             /* 폰트 사이즈를  16px를 기준으로 1.4배 곱해서 22.4px 을 나타냄 */
+  background-color: #222;     /* 배경색을 검정색으로 표시 */
+  color: #fff;                /* 글자색을 흰색으로 표시 */
+  padding: 10px;                /* 브라우저의 여백을 10px만큼 넓힘 */
+}
+ul {                            /* ul에 포함 되어있는 요소들에 대한 설정값 */
+  list-style: none;             /* 리스트 스타일은 아무것도 표현 안합니다 */
+}
+li {
+  font-size: 1.2em;             /* 폰트 사이즈를 16px를 기준으로 1.2배 곱해서 19.2px 을 나타냄  */
+  line-height: 1.5;             /* 한줄의 높이(줄간격)을 1.5px 만큼 띄워 나타냄*/
+  color: blue;               /* 글자색을 파랑색으로 표시*/
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>회원 가입</title>
+</head>
+<body>
+  <!--
+    연습 방법
+    1. 브라우저로 이 파일을 열어 입력칸이 나오는지 확인한다.
+    2. form 안쪽을 지운 뒤, 주석만 보고 같은 양식을 다시 작성한다.
+    3. label의 for 값과 input의 id 값은 같은 이름으로 맞춘다.
+       같아야 글자를 클릭했을 때 해당 입력칸으로 커서가 이동한다.
+  -->
+
+  <!-- 양식 전체. 제출 버튼을 누르면 이 안의 입력값이 함께 넘어간다. -->
+  <h1>회원가입</h1>
+  <form action="#" method="post">
+    <fieldset>
+      <legend><h2>기본 정보</h2></legend>
+        <label for="id">아이디</label>
+        <input type="text" id="id" name="id" required autofocus><br>
+        <label for="password">비밀번호</label>  
+        <input type="password" id="password" name="password" placeholder="비밀번호를 입력하세요" required><br>
+        <label for="password2">비밀번호 확인</label>
+        <input type="password" id="password2" name="password2" placeholder="비밀번호를 다시 입력하세요" required><br>
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name" placeholder="홍길동" required><br>
+        <label for="email">이메일</label>
+        <input type="email" id="email" name="email" placeholder="example@example.com" required><br>
+        <label for="phone">전화번호</label>
+        <input type="tel" id="phone" name="phone" placeholder="010-1234-5678" required><br>
+        <label for="address">주소</label>
+        <input type="text" id="address" name="address" placeholder="서울특별시 강남구 역삼동" required><br>
+        <label for="birthday">생년월일</label>
+        <input type="date" id="birthday" name="birthday" required><br>
+        <label for="gender">성별</label>
+        <input type="radio" id="gender" name="gender" value="male" required>
+        <label for="gender">남</label>
+        <input type="radio" id="gender" name="gender" value="female" required>
+        <label for="gender">여</label>
+    </fieldset>
+    <legend><h2>자기소개</h2></legend>
+    <textarea name="introduction" id="introduction" placeholder="자기소개를 입력하세요" cols="20" rows="5"></textarea><br>
+    <input type="submit" value="회원가입">
+    <input type="reset" value="초기화">
+
+
+
+    
+  </form>
+
+    <!-- 로그인에 쓰는 항목을 하나의 묶음으로 만든다. legend는 그 묶음의 제목이다. -->
+    
+
+    <!-- 사람 정보를 담는 두 번째 묶음 -->
+    
+
+    <!-- type="submit" 이어야 이 버튼이 폼을 전송한다. -->
+  
+  </form>
+</body>
+</html>
