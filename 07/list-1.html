@@ -5,26 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <style>
-    /* -----------------------
-      .book1 클래스 선택자: 순서 없는 목록 스타일
-    ------------------------*/
-    .book1 {
-      list-style-type: none;  
-      /* list-style-type → 리스트 항목 앞의 표시 스타일 지정
-        값 none → 불릿(●)이나 숫자 없이 항목만 표시
-        → <ul> 요소에서 사용하면 기본 점 모양 제거 */
-    }
-
-    /* -----------------------
-      .book2 클래스 선택자: 순서 있는 목록 스타일
-    ------------------------*/
-    .book2 {
-      list-style-type: upper-alpha;  
-      /* list-style-type → 리스트 항목 앞 표시 스타일
-        값 upper-alpha → 알파벳 대문자 A, B, C, ...로 표시
-        → <ol> 요소에서 순서를 알파벳으로 나타낼 때 사용 */
-    }
-
+        /* class="book1" 입력된 <ul class="book1"> ... </ul> 요소 한쌍 선택*/
+      .book1{
+        /* 리스트 항 목 앞의 표시 스타일을 블릿 ● 제거 */
+        list-style-type: none;
+      }
+        /* class="book2" 입력된 <ol class="book2">... </ol> 요소 한쌍 선택*/
+      .book2 {
+        /* 순서 있는 항목 앞에 1,2,3, 숫자 순서가 A,B,C 대문자 알파벳 순서로 변경*/
+        list-style-type: upper-alpha;
+      }
+      
     </style>
   </head>
   <body>
