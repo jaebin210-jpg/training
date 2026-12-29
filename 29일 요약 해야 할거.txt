@@ -1,0 +1,563 @@
+29일 요약 해야 할거
+
+
+
+
+12.29 DB
+
+데이터베이스 개체
+
+개체란?   
+데이터로 표현하고자 하는 데이터베이스의 구성요소
+
+table 외에 인덱스, 뷰, 스토어드 프로시저 ,
+트리거, 함수, 커서 등의 개체가 필요
+---------------------------------------------------
+
+인덱스  
+ - 데이터를 조회할떄 결과가 빠른속도로 나오게 해줌
+ = 데이터가 많을떄 시간이 많이 걸리는걸 줄여줌
+ ( 찾아보기 /목차 같은 느낌 = 검색시 페이지로 이동 )
+
+만들기 문법
+  - create index 인덱스 개체명 on tlble명 (열명);
+ = create index idx_member_name on member(member_name);
+
+조회하기
+
+-- idx_member_name 이라는 이름의 index 개체를 생성하고 나서
+-- member table에 저장되어 있는 이름이
+ 아이유인 한 사람의 정보를 조회
+select * from member
+where member_name = '아이유';
+
+
+SQL에서 조회 할떄
+
+FULL Table Sean        
+모든 행(row)과 열(col)을 뜻함
+ (전체를 통해 검색)
+select * from member where member_name = '이름'; 
+
+
+Non-Unique Key Lookup  ( index를 통해 조회 )
+member idx_member_name 에서만 조회함
+
+
+-----------------------------------------------------
+
+
+뷰    -  가상의 table
+ - 보안 강화 / SQL문도 간단하게 사용가능
+(실제로 데이터를 가지고 있지 않음)
+ - table의 일부를 제한적으로 표현할때 사용
+
+뷰 개체 생성 문법
+   - create view 생성할 view명 
+     as select * from table명;
+= create view member_view
+    as select * from member;
+
+뷰 개체 조회
+ - select * from member_view;
+
+= table명을 사용하지 않고, 굳이 view명을 
+   사용하여 조회한 이유는?
+1. member table을 직접 조작하면 데이터가 
+변경되거나 삭제 될 수 있어 보안에 좋지않음.
+그래서 view명으로 조회하면 member table을 
+직접 만져서 조회하지 않기 떄문에 보안에 좋음.
+		
+2. 길이가 긴 select sql문장을 간략하게 뷰 개체로 만들 수 있음.
+
+-------------------------------------------------------
+
+스토어드 프로시저
+ - 프로그램 코드를 묶어 놓은 함수와 같은 개체
+ - SQL 에서 프로그래밍이 가능하도록 함
+
+===  SQL 에서 찾기  ===
+-- 회원 table(member)의 저장된
+ member_name 열에 저장된 값이
+ '나훈아'인 행에 관한 모든 열의 값을 조회.
+
+-- 의미 : 이름이 '나훈아'인 회원 정보 조회.
+select * from member
+where member_name ='나훈아';
+
+-- 상품 table(product)의 저장된
+ product_name 열에 저장된 값이
+ '삼각김밥'인 행에 관한 모든 열의 값을 조회.
+
+-- 의미 : 이름이 '삼각김밥'인 상품 정보 조회.
+select * from product
+where product_name = '삼각김밥';
+
+
+
+===  스토어드 프로시저 사용  ===
+SQL에서 
+
+select * from product
+where product_name = '삼각김밥';
+select * from member
+where member_name ='나훈아';
+
+드래그 해서 검색하면 
+탭이 2개 생기면서 조회값이 나옴
+
+이 두개를 묶어서 사용하는것이 스토어드 프로시저이다
+
+-  개채 생성 문법
+
+delimiter //
+   create procedure 스토어드 프로시저 이름( )
+  
+ begin ( 시작 )
+   select * from member where member_name = 
+   '나훈아';
+  select * from product where product_name = 
+   '삼각김밥';
+   end //  ( 끝 )
+delimiter ;
+
+=> delimiter // delimiter ;  
+=>  //기호를 ;로 바꾸겟다 라는 문법
+
+-  개체를 호출하기 위한 문법
+call 스토어드프로시저명 ( ) ;
+
+--------------------------------------------------------
+
+트리거
+-  잘못된 데이터가 들어가는것을 미연에 방지 기능
+
+-------------------------------------------------------
+
+
+12.29 CSS
+
+테두리 스타일 지정
+
+border-style 속성
+ (기본값은 none 으로 따로 지정안해도 됨)
+**스타일을 지정할때 **
+위(top) > 오른쪽(right) > 
+아랫쪽(bottom) > 왼쪽 순서(left)
+
+hidden  - 테두리 감춤
+solid     - 가는 실선
+dotted  - 점선
+dashed  - 짧은 직선 ( 점선 과 직선의 중간)
+double   -  2중선
+
+---------------------------
+테투리 두깨 지정
+
+border-width 속성
+= 위, 아래  / 오른쪽 왼쪽 
+따로 설정 할경우는 = 위  / 오른 / 아랫 / 왼 순서 
+                   
+border-width: thick thin medium
+  thick  → 약 5px
+  thin   → 약 1px
+  medium → 약 3px */
+
+-----------------------------------
+
+테두리 색상을 지정
+
+border-color 속성
+ 각 설정으로 테두리 색상을 다 다르게 설정 가능
+
+ border-top-color: blue;    
+/* 위쪽 테두리 색상을 파랑 */
+
+      border-left-color: red;   
+ /* 왼쪽 테두리 색상을 빨강 */
+
+      border-right-color: pink;  
+/* 오른쪽 테두리 색상을 분홍 */
+
+      border-bottom-color: brown;
+/* 아래쪽 테두리 색상을 갈색 */
+
+-----------------------------------------
+
+둥근 테두리 만들기
+
+border-radius 속성
+= 각 꼭지점을 둥글게 만들수 있음
+border-radius:  크기  / 백분율 / 
+(사진의 경우 둥글게 하면 그만큼 짤림)
+border-radius: 25px;
+- 각 모서리를 25px만큼 깍음
+
+border-radius: 50%;
+- 모든 모서리를 짤라 동그랗게 만듬
+
+왼쪽 위  = top-left
+오른쪽 위 = top-right
+왼쪽 아래 = bottom-left
+오른쪽 아래 = bottom-right
+
+ border-top-left-radius: 20px;  
+ /* 왼쪽 위 모서리만 20px 만큼 둥글게 */
+ border-top-right-radius: 20px;  
+/* 오른쪽 위 모서리만 20px 만큼 둥글게 */
+
+
+-----------------------------------------------------
+
+여백 (Margin) 조절하는 속성
+
+margin: 크기 / 백분율 / auto
+
+  margin: 50px;
+/* 위, 오른쪽, 아래, 왼쪽 모두 50px 여백 */
+  
+ margin: 30px 50px;
+ /* 위/아래 30px, 왼쪽/오른쪽 50px */
+
+margin: 30px 50px 30px 50px;
+/* 순서: margin: 위, 오른쪽, 아래, 왼쪽; */
+
+margin: 20px auto;       
+ /* 위,아래 = 20px , 좌,우 : 웹 중앙 정렬 */
+ 
+-----------------------------------------
+
+콘텐츠와 테두리 사이의 여백을 설정
+
+padding 속성
+
+padding: 20px 30px 40px 50px;
+위(top) > 오른쪽(right) >아래(bottom) >왼쪽(left)
+
+padding: 20px 30px;
+위 ,아래  / 좌,우
+
+padding: 20px;
+위, 아래 , 좌 ,우  모두 포함
+
+================================
+
+웹 문서 레이아웃 만들기
+
+배치 방법 결정
+display 속성
+
+block      -  인라인 요소를 블록 요소으로 만듬
+inline      -  블록 요소를 인라인 요소로 만듬
+inline-block   
+ - 인라인,블록 요소를 가지고 마진과 패딩 지정가능
+none       -  화면에 표시하지 않음
+
+--------------------------------------------------
+
+**** 왼쪽이나 오른쪽으로 배치하는 float 속성 ****
+
+- <p>문단과 이미지를 같은 라인에 표시하고 싶을떄
+   float 속성을 이용해 가능
+    ( float 속성은 웹 요소를 문서위에 떠 있게 만듬)
+
+left           -  문서 왼쪽 표시
+right        -  문서 오른쪽 표시
+none       -   좌,우 어느쪽도 표시하지 X (기본값)
+
+ float: left 
+/* float 속성은 <?>의 다른 요소 옆에 붙여서 정렬시키는 속성
+    left 값은 다른 요소를 선택한 <?> 요소를 왼쪽에 붙여 정렬하는 값 */
+
+
+**** float 속성을 해제하는 clear 속성 ****
+
+- float 속성을 사용해 웹의 요소가 더이상 유용하지 않을때 해제하기 위한 속성
+
+left            -   float : left 를 해제
+right         -   float : right를 해제
+both         -   float : left 와 right  를 해제
+ 
+
+float: left; 
+ /* 안쪽으로 띄워서 나란히 배치 */
+
+clear: left;         
+ /* clear:left; : 앞의 float:left 된 요소들을
+ 피해서 새로운 줄에서 시작하게 됨
+        = >             플로팅 해제 */
+
+-> <div id="box1">박스1</div>
+    <div id="box2">박스2</div>
+    <div id="box3">박스3</div>
+     <div id="box4">박스4</div>
+스타일에서
+  #box1 { float: left; } 
+  #box2 { float: left; }         1,2,3번 박스는 같은라인
+  #box3 { float: left; }
+  #box4 { clear: left; } 
+=> 같은라인 해제해서 새로운 줄에서 생성
+
+
+================================
+
+2단 레이아웃 만들기
+
+float 속성과 clear 속성을 이용하여
+헤드 , 본문 , 왼쪽 사이드바 , 푸터 만들어
+웹 페이지 만듬
+
+
+
+-----------------------------------------------------------------------------------
+12.29일 db수업내용 요약 해야 될거
+-- 현재 MySQL 이라는 이름의 DBMS 에 만들어져 있는 DATABASE 목록 보기
+show databases;
+
+/* 
+	특정 table 에 저장된 모든 열의 데이터들 조회(검색)
+	작성 문법
+			select 조회할 데이터가_세로방향으로_저장된_열명1, 열명2, 열명3
+            form 조회할_table명;
+	작성 문법2
+			select *(스타 - 모든 열을 조회)
+            form 조회할_테이블명;
+*/
+-- member 테이블에서 회원아이디(member_id), 회원주소(member_addr) 조회
+select member_id, member_name, member_addr
+from member;
+
+select *
+from member;
+
+-- 회원테이블에 저장된 데이터들 중에서 이름이 아이유(조건) 회원의 모든 열 데이터 조회 (*)
+select *
+from member
+where member_name = '아이유';
+-- where 조건열명=조건값; where member_name = '아이유';
+
+-- 맛보기 끝
+-- --------------------------------------------------------------------------------
+
+/* 
+	개체(객체) ? 데이터로 표현하고자 하는 데이터베이스의 구성요소
+	
+	개체 종류 : table, 인덱스, 뷰, 스토어드프로시저, 트리거, 함수, 커서 등
+    
+    1.인덱스(index) 개체
+	- 데이터베이스 table 에 저장된 데이터의 검색속도를 향상시키기 위한 개체.
+*/
+-- 인덱스 개체를 사용 하지 않고 member table에 저장되어 있는 이름이 아이유인 한사람의 정보를 조회.
+select * from member
+where member_name = '아이유';
+
+/*
+	1-1. 인덱스 개체 만들기 문법
+			create index 인덱스 개체명 on tlble명 (열명);
+*/
+
+-- member table의 member_name 열에 대한 빠른속도로 데이터를 조회 하기 위해 index 개체를 생성
+create index idx_member_name on member(member_name);
+-- idx_member_name 이라는 이름의 index 개체를 생성하고 나서
+
+-- member table에 저장되어 있는 이름이 아이유인 한 사람의 정보를 조회
+select * from member
+where member_name = '아이유';			-- 커서가 있는 줄의 코드 실행 ctrl + enter
+
+--  ----------------------------------------------------------------------
+
+/*
+	뷰 개체 ? 가상의 table(가짜 table)
+    
+	뷰 개체 생성 문법
+		create view 생성할view명
+        as select * from table명;
+*/
+-- member table과 연결되는 회원 뷰 개체(member_view 개체) 생성
+create view member_view
+as select * from member;
+
+-- member table명이 아닌~~ 회원 뷰 개체(memeber_view 개체)명으로 member table 데이터 조회
+select * from member_view;
+
+/*
+	table명을 사용하지 않고, 굳이 view명을 사용하여 조회한 이유는?
+		1. member table을 직접 조작하면 데이터가 변경되거나 삭제 될 수 있어 보안에 좋지않음.
+		   그래서 view명으로 조회하면 member table을 직접 만져서 조회하지 않기 떄문에 보안에 좋음
+		2. 길이가 긴 select sql문장을 간략하게 뷰 개체로 만들 수 있음.
+*/
+-- --------------------------------------------------------------------------
+
+/*
+	스토어드 프로시저 개체 ? 	프로그램 코드를 묶어 놓은 함수와 같은 개체
+*/
+
+-- 회원 table(member)의 저장된 member_name 열에 저장된 값이 '나훈아'인 행에 관한 모든 열의 값을 조회.
+-- member_name열의 특정 칸에 저장된 값이 '나훈아' 갑과 같은 값의 행에 관한 모든 열의 값을 조회
+-- 의미 : 이름이 '나훈아'인 회원 정보 조회.
+select * from member
+where member_name ='나훈아';
+
+-- 상품 table(product)에 저장된 prodict_name 열에 값이 '삼각김밥'인 행에 관한 모든 열의 값을 조회.
+-- 의미 : 이름이 '삼각김밥'인 상품 정보 조회.
+select * from product
+where product_name = '삼각김밥';
+
+
+# 참고 -> 조회 결과를 보면 매번 두 줄 SQL을 입력해야 한다면 상당히 불편할 것이고
+#		 SQL의 문법을 잊어버리거나 오타를 입력 할수도 있습니다.
+#		 두 줄의 select SQL문을 하나로 묶어서 관리 하는 스토어드 프로시저 개체를 만들어 사용 합시다.
+
+/*
+	스토어드 프로시저 개체 생성 문법
+		DELIMITER // 
+		
+			create procedure 스토어드 프로시저 이름()
+            begin
+					프로그래밍 할 SQL문장1;
+                    프로그래밍 할 SQL문장2;
+            
+			end //
+
+
+		DELIMITER ;
+	참고. 위 첫 행과 마지막 행에 구분 문자라는 의미의 delimiter // 와
+		 delimiter ; 문을 작성 하였는데..
+         일단 이것은 스토어드 프로시저를 만들기 위해 묶어 주는 약속의 문법
+*/
+-- 위 두 select 문을 하나의 기능인 스토어드 프로시저 개체로 만들어 보겠습니다.
+
+delimiter //
+	create procedure myProc()
+	begin
+			select * from member where member_name = '나훈아';
+            select * from product where product_name = '삼각김밥';
+            
+	end //
+delimiter ;    
+
+/* 바로 윗 줄에서 만든 myproc 라는 이름의 스토어드 프로시저 개체를 호출해서 실행하기 위한 문법
+	
+    call 스토어드프로시저명();
+*/
+call myProc();
+
+-- -----------------------------------------------
+-- 기본 중에 기본 select ~ from ~ where
+-- ----------------------------------------------
+
+-- 주제 : 기본 조회문 select ~ from 절 배우기
+
+/*
+	use 문
+		- select 문으로 테이블에 저장된 데이터를 조회 하기 전에
+		  먼저 사용할 데이터베이스를 선택할때 작성하는 예약어
+          
+	-작성 방법
+		use 데이터베이스명;
+*/
+-- market_db 데이터베이스 선택
+use market_db;
+
+/*
+	select 문 ?
+		- 특정 테이블에 저장되어 있는 행 데이터를 조회하여 사용되는 구문.
+        
+	select 전체 작성 문법
+		
+			select 조회할_데이터가_저장되어있는_열명
+            from   조회할_데이터가_저장된_테이블명
+            where  조건값으로_사용될_데이터가_저장된_열명 = 조건값;
+            grop by 그룹으로_묶을_데이터들이_저장된_열명
+			having 조건식
+            order by 정렬할_데이터가_저장된_열명 asc(오름차순) 또는 desc(내림차순)
+            limit  숫자;
+
+
+	select 전체 작성 문법 짧게
+			
+			select 열명
+            from   테이블명
+            where  조건열명 = 조건값
+            grop by 그룹열명
+            having  조건식
+            order by 열명 asc(오름차순) 또는 desc(내림차순)
+            limit  숫자;
+
+-- ----------------------------------------------------------------
+
+select 핵심 문법1.
+			select 조회할_데이터가_저장되어있는_열명1, 열명2, 열명3
+            from   조회할_데이터가_저장된_테이블명
+            where  조건값으로_사용될_데이터가_저장된_열명 = 조건값;
+
+*/
+
+-- 1번문
+-- 실습0. member 테이블의 모든 열의 세로칸에 저장된 데이터를 조회
+select mem_id, mem_name, mem_number, addr, phone1, phone2, height, debut_date
+from member;
+
+-- select -> 테이블에서 데이터를 조회해서 가져올떄 사용하는 예약어.
+-- *      -> 조회에 모든 데이터가 저장된 모든열명을 의미하는 기호.
+-- form   -> 테이블에서 데이터를 조회해 온다는 의미의 예약어.
+-- member -> 조회할 데이터가 저장된 테이블명.
+
+-- 2번문
+select *
+from member;
+-- 해석 : member 테이블에 저장된 모든 열의 데이터들으 조회해서 가져온다
+-- 1번문과 2번문의 내용이 같음
+
+-- 실습1. 회원테이블(member)에 그룹이름이 저장된 mem_name열의 데이터들만 조회
+-- 작성 문법
+-- select 조회할_데이터가_저장된_열명 from 조회할_테이블명;
+   select         mem_name      from member;
+   
+-- 실습2. 회원테이블(member)에 주소addr, 입사년도debut_date, 그룹이름mem_name 열의 데이터만 조회
+   select                    addr,       debut_date,         mem_name from member;
+
+-- 실습3. 회원테이블(member)에 조회할 열명 대신 별칭을 지어서 조회된 결과창에 보여주기 위해서는
+-- 		 다음 문법을 사용해서 조회 해 오자.
+-- 			select 열명 as 별칭명1, 열명2 as 별칭명2
+-- 		 	from 테이블명;
+-- 	또는
+-- 			select 열명1 별칭명1, 열명2 별칭명2
+-- 			from 테이블명;
+select mem_name "그룹명", addr as "주소", debut_date as "데뷔일자"
+from member;  
+-- 실습4. 회원(member)에서 회원그룹명(mem_name 열에 저장된 데이터들)이
+-- 		 '블랙핑크'와 같은 행이 있는 모든 열의 데이터를 조회
+-- 작성방법
+-- 		 select 조회할_데이터가_칸에_저장된_열명
+-- 		 from 	조회할_테이블명
+-- 		 where	조건에서_사용할_데이터가_저장된_열명 = '같은지_비교할_조건값';
+
+select * 
+from member
+where mem_name = '블랙핑크';
+-- 실습5. member 테이블에서 회원그룹인원(mem_number열의 데이터)이 4명인 그룹의 모든 열의 데이터 조회
+select * from member where mem_number = 4;
+
+
+-- 연산자들
+
+-- 피연산자	<--- 계산하기 위한 비교대상의 데이터
+-- 연산자		<--- 피연산자를 통해 계산하기 위한 기호
+
+-- EX.	1(피연산자)+(연산자)3(피연산자)   => 1+3		해석 : 1 과 3을 더해라
+-- EX.	1 >  3									해석 : 1이 3보다 크냐?
+-- EX. 	1 <= 3 									해석 : 1이 3보다 작거나 같냐?
+-- EX.	1 >= 3									해석 : 1이 3보다 더 크거나 같냐?
+-- EX.	1 <	 3									해석 : 1이 3보다 더 작냐?
+	
+-- 실습6. 관계(비교) 연산자 기호들   <= 같거나 작은거 / >= 같거나 큰거 / < 보다 작은거 / > 보다 큰거
+-- 		 member테이블에서 회원 그룹 평균키들(height) 중에서 데이터가 162이상인 회원그룹 아이디들과, 회원그룹명들 조회
+select mem_id, mem_name, height 
+from member
+where height >= 162; 
+
+
+
+
+

@@ -9,52 +9,40 @@
     */
   box-sizing: border-box;
 }
-#container{
-  width:100%;/*내용 전체의 너비*/
-  
-  /*내용을 화면 가운데 배치하도록
-  좌우 마진을 auto로 설정*/
-  margin:20px auto;
+#container {                 /* <div>..</div> 요소 전체를 선택 */
+  width: 1200px;             /* <div>..</div>요소 전체의 너비를 1200px */
+  margin: 20px auto;         /* 웹 브라우져 화면에 중앙정렬 */
+  background-color: pink; /* <div>..</div>요소의 배경색을 핑크 */
+  text-align: center;
 }
-
-#header{
-  /*부모 div요소의 너비와 똑같게 설정*/
-  width:100%;
-  /*header요소의 높이 설정*/
-  height:120px;
-  /*header요소의 배경색을 진한 회색으로 설정*/
-  background-color: gray;
+#header {                    /* <header id="header">사이트 제목</header> 요소를 선택 */
+  width: 100%;               /* <header>요소의 너비를 <div>부모 요소의 100%만큼 해서 너비를 1200px로 설정 */
+  height: 120px;             /* <header>요소의 높이를 120px 설정 */
+  background-color: gray; /* <header>요소의 배경을 회색으로 설정 */
+  text-align: center;       /* <header> 요소의 글자를 중앙 정렬 */
 }
-
-#left-sidebar{
-  width:20%; /*사이드바 너비*/
-  height:600px; /*사이드바 높이*/
-  /*aside요소의 배경색을 연한 회색으로 설정*/
-  background-color: #e9e9e9;
-  /*왼쪽으로 플로팅*/
-  float: left;
-
+#left-sidebar {               /* <aside id="left-sidebar">사이드바</aside> 요소를 선택 */
+  width: 250px;               /* <aside>요소의 너비를 250px 설정 */
+  height: 600px;              /* <aside>요소의 높이를 600px 설정 */
+  background-color: aqua;   /* <aside>요소의 배경색을 하늘색으로 설정 */
+  float: left;                /* <aside>요소 다음에 오는 <section>영역을 나란히 배치 하기 위해 왼쪽 정렬 */
 }
-#contents{
-  width:60%; /*본문의 너비*/
-  height:600px;/*본문의 높이*/
-  background-color: #f7f7f7;
-  float: left;
+#contents {                    /* <section id="contents">본문</section> 요소 선택 */
+  width: 800px;                /* <section> 요소의 너비를 800px로 설정 */
+  height: 600px;               /* <section> 요소의 높이를 600px로 설정 */
+  background-color: brown;  /* <section> 요소의 배경색을 갈색으로 설정 */
+  float: left;                /* <aside>요소 다음에 오는 <section>영역을 <aside>요소 옆으로 나란히 배치 */
 }
-
-#right-sidebar{
-  width:20%; /*오른쪽 사이드바  너비 */
-  height: 600px;
-  background-color: pink;
-  float: left;
+#right-sidebar {              /* <aside id="right-sidebar">사이드바</aside> 요소 선택 */
+  width: 150px;               /* <aside>요소의 너비를 150px 설정 */
+  height: 600px;              /* <aside>요소의 높이를 600px 설정 */
+  background-color: aqua;   /* <aside>요소의 배경색을 하늘색으로 설정 */
+  float: right;               /* <section>요소 다음에 오는 <aside>영역을 <section>요소 옆으로 오른쪽에 배치 */
 }
-
-
-#footer{
-  /*부모 div요소의 너비와 똑같게 설정*/
-  width: 100%;
-  /*푸터의 높이*/
-  height: 100px;
-  background-color: gray;
-  clear: left; 
+#footer {                     /* <footer id="footer">푸터</footer> 요소 선택 */
+  width: 100%;                /* <footer> 요소의 너비를 <div>부모 요소의 100%만큼 해서 너비를 1200px로 설정 */
+  height: 100px;              /* <footer> 요소의 높이를 100px로 설정 */
+  background-color: grey;   /* <footer>요소의 배경을 회색으로 설정 */
+  clear: both;                /* <aside>,<section>,<aside> 옆에 나란히 하지 않기 위해 
+                                 배치를 해제하고 아랫줄에 생성 하도록 함 */
 }
