@@ -4,44 +4,58 @@
 	<meta charset="UTF-8">
 	<title>연습문제 2</title>
   <style>
-	  section{
-			width:800px;
-			margin: 0 auto;	
+		section {
+
+			width: 800px;				/* 너비 800px. 본문 묶음이 800px 칸으로 고정 */
+			margin: 0 auto;			/* 위 아래 여백 0 , 좌우 auto  가운데 정렬 */
 		}
-		h2{
-			font-size:1.5em;
+		
+		h2 {
+			
+			font-size: 1.5em;		/* 글자 크기 기본의 1.5배 큰 제목이 더 크게 보임 */
 		}
+		
 		h3 {
-			font-size:1.0em;
+			
+			font-size: 1.0em;		/* 글자 크기 기본과 같음 .  소제목은 크기 변화 x */
 		}
+
 		p {
-			line-height:20px;
-			font-size:12px;
+			
+			font-size: 12px;		/* p문단의 글자 크기를 12px */
+			line-height: 20px;	/* p의 글자 간격이 20px만큼 벌림 */	
 		}
 
-		article{
-			float: left;
-			width:350px;
-			height: 200px;
-			margin: 10px;
-			padding: 10px;
-			border:1px solid #ccc;
-
+		article {
+			
+			width: 350px;								/* article 영역의 너비 350px */
+			height: 200px;							/* 높이 200px */
+			margin: 10px;								/* 바깥 영역의 여백을 10px만큼 벌림 */
+			padding: 10px;							/* 각 칸의 여백을 10px 만큼 벌림 */
+			border: 1px solid #ccc;	 /* 1px짜리의 테두리 가는 실선 연한 회색 */
+			float: left;								/* <article>영역을 나란히 배치 하기 위해 왼쪽으로 정렬 */
 		}
-
 
 		footer {
-			clear: left;
-			width:100%;
-			height:50px;
-			background-color:#222;
+			
+			width: 100%;									/* 하단 너비를 부모요소인<section>의 너비의 100%  */
+			height: 50px;									/* 하단 영역의 높이를 50px */
+			background-color: #222;		/* 하단 영역의 배경색을 검정색 */
+			clear: left;								/* <article>영역을 나란히 배치된 것을 해지후 아래로 배치 */
 		}
-		footer > p {
-			color:#fff;
-			font-size:0.9em;
-			text-align: center;
-			line-height:50px;
+
+		/* 부모태그명   자식태그 선택자   최종선택할_자식_태그명  */
+		/* 해석 : 부모태그 footer를 먼저 선택해와서
+							>(자식태그) 자식태그 선택자 기호를 이용해 내부에 작성도니 자식태그를 선택
+							자식 태그 중에서 p자식 태그 한쌍을 최종 선택  */	
+		footer>p {
+
+			color: #ccc;							/* 검정배경위에 글자가 흰색으로 보임 */
+			text-align: center;				 /* 글자를 중앙 정렬 */
+			font-size: 0.9em;					/* 글자 기본 크기(16px)의 0.9배의 글자 크기로 설정 */
+			line-height: 50px;				/* footer 영역의 줄 간격을 50px로 설정 ( 글자가 세로로 내려와서 정렬됨 ) */
 		}
+
 </style>
 </head>
 <body>

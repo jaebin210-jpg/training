@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<title>연습문제 3</title>
+	<style>
+		/* section의 너비를 800px로 설정하세요. */
+		section {
+			width: 800px;
+
+		}
+
+		/* section을 화면 가운데 정렬하세요. */
+		/* 위아래 여백은 0으로 설정하세요. */
+		section {
+			margin: 0 auto;
+		}
+
+		/* h2의 글자 크기를 기본 글자 크기의 1.5배로 설정하세요. */
+		h2 {
+			font-size: 1.5em;
+		}
+
+		/* h3의 글자 크기를 기본 글자 크기와 같게 설정하세요. */
+		h3 {
+			font-size: 1em;
+		}
+
+		/* p의 글자 크기를 12px로 설정하세요. */
+		/* p의 줄 간격을 20px로 설정하세요. */
+		p {
+			font-size: 12px;
+			line-height: 20px;
+
+		}
+
+		/* article의 너비를 350px로 설정하세요. */
+		/* article의 높이를 200px로 설정하세요. */
+		/* article의 바깥 여백을 10px로 설정하세요. */
+		/* article의 내부 여백을 10px로 설정하세요. */
+		/* article의 테두리를 1px 실선 #ccc로 설정하세요. */
+		/* article을 왼쪽으로 나란히 배치하세요. */
+		article {
+			width: 350px;
+			height: 200px;
+			margin: 10px;
+			padding: 10px;
+			border: 1px solid #ccc;
+			float: left;
+
+		}
+
+		/* footer의 너비를 부모 요소인 section의 100%로 설정하세요. */
+		/* footer의 높이를 50px로 설정하세요. */
+		/* footer의 배경색을 #222로 설정하세요. */
+		/* float으로 배치된 article 아래에 footer가 오도록 설정하세요. */
+		footer {
+			width: 100%;
+			height: 50px;
+			background-color: #222;
+			clear: left;
+		}
+
+		/* footer 바로 아래에 있는 p 태그를 선택하세요. */
+		/* 글자 색상을 #ccc로 설정하세요. */
+		/* 글자를 가운데 정렬하세요. */
+		/* 글자 크기를 기본 글자 크기의 0.9배로 설정하세요. */
+		/* 줄 간격을 50px로 설정하세요. */
+		footer > p {
+			color: #ccc;
+			text-align: center;
+			line-height: 50px;
+			font-size: 0.9em;
+			
+		}
+	</style>
+</head>
+<body>
+
+<section>
+	<h2>고양이 용품 준비하기</h2>
+
+	<article class="at1">
+		<h3>고양이 집</h3>
+		<p>
+			고양이가 편안하게 쉴 수 있는 공간을 마련해 주세요.
+			고양이가 몸을 충분히 펼 수 있고 안전하게 사용할 수 있는
+			제품을 선택하는 것이 좋습니다.
+		</p>
+	</article>
+
+	<article class="at2">
+		<h3>고양이 먹이</h3>
+		<p>
+			고양이의 나이와 건강 상태에 맞는 사료를 선택하세요.
+			사료를 급여할 때에는 정해진 양을 지키는 것이 중요하며,
+			항상 깨끗한 물을 함께 준비해 주세요.
+		</p>
+	</article>
+
+	<article class="at3">
+		<h3>밥그릇, 물그릇</h3>
+		<p>
+			밥그릇과 물그릇은 쉽게 넘어지지 않는 제품을 선택하세요.
+			매일 깨끗하게 씻어 위생적으로 관리하는 것이 좋습니다.
+			물은 고양이가 언제든 마실 수 있도록 준비해 주세요.
+		</p>
+	</article>
+
+	<article class="at4">
+		<h3>장난감, 스크래처</h3>
+		<p>
+			고양이는 놀이를 통해 스트레스를 해소할 수 있습니다.
+			다양한 장난감을 준비하고 발톱을 긁을 수 있는 스크래처도
+			함께 마련해 주면 좋습니다.
+		</p>
+	</article>
+
+	<footer>
+		<p>boxmodel 실습하기</p>
+	</footer>
+</section>
+
+</body>
+</html>

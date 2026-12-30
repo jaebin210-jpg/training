@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>웹 문서 레이아웃 만들기</title>
+
+<style type="text/css">
+
+    /* 헤더(상단)영역 : id 속성값이 header 입력한 아래쪽 <div>를 선택하여 스타일 적용 */
+    #header {
+      background: #eee;   /* 배경색 연한 회색 */
+     
+      height: 100px;        /* <div> 상단 영역의 높이 100px 설정 */ 
+      width: 100%;        /* <div> 상단 영역의 너비를 <body>의 너비 100%만큼  설정 */ 
+     
+        /* <div>의 바깥쪽 여백을 띄워줍니다. 위쪽,오른쪽,아래쪽,왼쪽 순서의 값을 적용해서
+         요약: <div>를 브라우저에 가운데 정렬후 아래쪽 20px 바깥 여백 설정 */
+      margin: 0 auto 20px auto;
+    }
+
+    /* nav(메뉴)영역 : id 속성값이 nav 입력된 <div>를 선택하여 스타일 적용 */
+    #nav {
+      height: 50px;          /* <div> 메뉴 영역의 높이 50px 설정 */
+      background: #eee;   /* 배경색 연한 회색 */
+      width: 100%;          /* <div> 상단 영역의 너비를 <body>의 너비 100%만큼  설정 */ 
+      margin: 0 auto;       /* <div> 메뉴 영역을 가운데 중앙 정렬 */
+    }
+
+
+    /* footer(하단)영역 : id 속성값이 footer인 <div>를 선택하여 스타일 적용 */
+    #footer {
+      height: 100px;         /* <div> 하단영역의 높이 100px 설정 */
+      background: #eee;   /* 배경색 연한 회색 */
+      width: 100%;          /* <div> 하단 영역의 너비를 <body>의 너비 100%만큼  설정 */ 
+      margin: 0 auto;       /* <div> 하단 영역을 가운데 중앙 정렬 */
+    }
+    
+    /* content(본문)영역 : id 속성값이 content인 <div>를 선택하여 스타일 적용 */
+    #content{
+      background: #eee;    /* 배경색 연한 회색 */
+      width: 100%;           /* <div> 본문 영역의 너비를 <body>의 너비 100%만큼  설정 */ 
+      
+         /* <div>의 바깥쪽 여백을 띄워줍니다. 위쪽,오른쪽,아래쪽,왼쪽 순서의 값을 적용해서
+         요약: <div>를 브라우저에 가운데 정렬후 위쪽, 아래쪽 20px 바깥 여백 설정 */
+      margin: 20px auto 20px auto;
+      height: 600px;         /* 높이 600px */
+    }
+
+    .section_main {               /* section, article 영역을 선택 */
+      width: 80%;                /* <div> section,article 영역의 너비를 <div>"content의 너비 80%만큼  설정 */ 
+      background-color: #ff0;  /*배경색을 노랑색으로 설정 */
+      float: left;               /* section_main 영역과 aside 영역을 나란히 하기 위해 왼쪽 정렬 */
+    }
+
+    .aside { 
+      width: 20%;           /* <div> aside 영역의 너비를 <div>"content"영역의  너비 20%만큼  설정 */ 
+      background: #f00;  /* 배경색읋 빨강색으로 선택 */
+      float: left;
+      height: 600px;
+    }
+    
+    .section {
+      background: #f0f;
+      height: 300px;
+    }
+    .article {
+      background: green;
+      height: 300px;
+    }
+    
+</style>
+
+</head>
+
+<body>
+
+    <!-- 홈페이지 상단 영역 -->
+  <div id="header">header</div> 
+
+    <!-- 홈페이지 메뉴 영역 -->
+  <div id="nav">nav</div>
+
+    <!-- 홈페이지 본문 영역( section, article, aside 영역 포함 ) -->
+  <div id="content">
+    
+    <div class="section_main">
+        <div class="section">section</div>    <!-- section 영역 -->
+        <div class="article">article</div>    <!-- article 영역 -->
+    </div>  
+
+    <div class="aside">aside</div>        <!-- aside 영역 -->
+           
+  </div>
+
+    <!-- 홈페이지 하단 영역 -->
+  <div id="footer">footer</div>
+
+</body>
+
+</html>
