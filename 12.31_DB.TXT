@@ -1,0 +1,122 @@
+12.30 DB
+
+SELECT 문 
+
+ORDER BY    = 결과를 정렬하기 위한 값
+
+- 보통 select문이랑 같이 사용
+ 
+ASC  ->
+Ascending의 약자로 오름차순 정렬
+            
+DESC -> 
+Descending의 약자로 내림차순 정렬
+
+그룹 평균키가 큰 순서대로 정렬해서 
+조회하되, 같은 평균키를 가진 그룹들이 
+있으면 데뷔일자가 빠른순서로 
+최종 정렬해서 조회
+
+select mem_name, mem_id, height, debut_date
+from member
+where height >= 164
+order by height desc, debut_date asc;
+-----------------------------------------------
+
+LIMIT              = 결과의 갯수 제한 
+
+
+select * from 테이블명
+            where 조건식
+            order by 열명 asc 또는 desc
+            limit 조회할 행 갯수;
+
+
+3개만 조회했을때
+
+select * from member
+limit 0,3; 	
+
+3은 0, 3과 같은 의미
+      0 index 의 행 번호 위치의 행부터 
+      3개의 행을 잘라서 조회 해옴
+
+값을 조회 했을때 맨 왼쪽 빈칸을 
+index 번호 (0번부터 숫자가 오름 차순 되어있지만 안보임)
+라고 부름
+
+0번의 index 부터 3번의 index 보여줌
+
+ex) 2번부터 2줄 보여줘 하면
+index 2번부터 index 3번까지 보여줌
+
+--------------------------------------------
+
+DISTINCT        = 중복된 데이터를 제거
+
+중복된 주소를 하나만 표시할떄
+select distinct addr from member;
+
+
+select disinct 열명
+from 테이블명
+where 조건식
+order by 열명 정렬방식의 값(오름,내림)
+limit 행번호, 행갯수;
+
+---------------------------------------------
+
+GROUB BY   = 같은 데이터끼리 묶어서 조회
+
+select 열이름
+from 테이블명
+where 조건식
+groub by 열이름
+having 조건식
+order by 열이름
+limit 행의 번호, 숫자;
+
+ group by mem_id;를 끝에 작성해
+ mem_id열에 세로 방향으로 
+저장된 아이디들을 하나의 그룹으로 어서 하나만 조회되게 시켜라
+
+select mem_id as "그룹아이디"
+from buy
+group by mem_id;
+
+
+
+집계함수
+sum ( )  - 합계를 구함
+
+'buy'테이블에서 각 mem_id(회원 아이디) 
+별로 총 구매 수량을 계산해서
+계산한 총 구매 수량 조회
+
+select mem_id as '그룹아이디',
+sum(amount) as '총 구매수량'
+from buy
+group by mem_id;
+
+
+avg  ( )  - 평균을 구함
+
+-- 전체 회원그룹이 구매한 총 구매 수량의 평균을 구해서 조회된 결과를 조회
+
+select avg(amount) 
+as '전체회원 그룹들이 구매한 상품 수량의 평균'
+from buy;
+
+
+min  ( ) -  최솟값을 구함
+
+
+max  ( ) - 최댓값을 구함
+
+
+count ( )  - 행의 개수를 셈
+
+
+
+count(distinct)  - 행의 개수를 세지만 
+                          중복된 것은 1개만 표시

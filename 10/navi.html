@@ -30,11 +30,13 @@
       }
 
       /*
-          a:link  한번이라도 클릭해서 방문하지 않은 <a>요소들을 모두 선택
-          a:visited  한번이라도 클릭을 당해 방문한 <a>요소들을 모두 선택 
+          a:link  한번이라도 클릭 하지않아 방문하지 않은 <a>요소들을 모두 선택
+          a:visited  한번이라도 클릭을 당해 방문할때 사용한 <a>요소들을 모두 선택 
       */
-      .navi a:link,
-      .navi a:visited {
+      
+      /* .navi(상위선택자) a(하위선택자) */
+      .navi a:link, 
+      .navi a:visited {                    /* ,를 사용하여 link와 visited를 다중선택 */
         display: block;
         font-size: 14px;
         text-decoration: none;
@@ -47,18 +49,22 @@
       /*  a:focus a요소중에서 포커스가 생성된(발생당한) a요소만 선택    */
       .navi a:hover,
       .navi a:focus {
-        background-color: #222; /*배경색 검정으로 설정*/
-        color: #fff; /*폰트 색상은 희색으로 설정*/
+        background-color: #222;       
+        color: #fff;
       }
-
+       
       /*
         a:active  
         
         a요소들 중에서 클릭하고 있는 상태(활성화 되어 있는 상태)의 a요소만 최종선택 
       */
       .navi a:active {
-        background-color: #f00; /*클릭하고 있는 상태의 a요소에만 배경색 빨강 적용*/
+        background-color: #f00;     /* 사용자가 클릭하고 있는 상태의 a요소를 선택햇으니 배경색 빨강 적용 */
       }
+
+
+    
+      
     </style>
   </head>
   <body>
